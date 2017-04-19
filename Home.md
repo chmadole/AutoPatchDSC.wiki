@@ -1,10 +1,10 @@
 I'm still working through the upgrade to making this a high quality resource module, but I wanted to get some examples up in the Wiki just to get people started.  More to follow, please feel free to give helpful feedback/suggestions.
 
-    Configuration PatchOneServer {
+Configuration PatchOneServer {
         If (-not (Get-Module PSWindowsUpdate)) {Import-Module PSWindowsUpdate}
         Import-DscResource -ModuleName PSDesiredStateConfiguration, xWebAdministration
         Import-DscResource -ModuleName @{ModuleName="AutoPatchDsc"; RequiredVersion="1.4.2"}
-    
+
         Node 'Server01'{
             #Install patches during maintenance window
             AutoPatchInstall InstallOSPatches {
@@ -15,8 +15,8 @@ I'm still working through the upgrade to making this a high quality resource mod
 
             AutoPatchServices LocalServices {
                 Name                               = 'LocalServices'
-                ServicesRequiredToContinuePatching = 'MsSQL' #AutoPatchServices will start these services if needed, and returns true if they are running
-                ServicesToAttemptStarting          = (Get-WmiObject Win32_Service -ComputerName $Node.Nodename | Where-Object { $_.StartMode -eq 'Auto'}).Name #AutoPatchServices will start these services if needed, and returns true regardless if they are running or not
+                ServicesRequiredToContinuePatching = 'MsSQL' #Resource will start these services if needed, and returns true if they are running
+                ServicesToAttemptStarting          = (Get-WmiObject Win32_Service | Where-Object { $_.StartMode -eq 'Auto'}).Name #Resource will start these services if needed, and returns true regardless if they are running or not
             }
         
             #Reboot server on completion of patch installation
@@ -24,6 +24,7 @@ I'm still working through the upgrade to making this a high quality resource mod
                 Name             = 'LocalReboot'
                 PatchWindowStart = 'January 1st, 2017 2am'
                 PatchWindowEnd   = 'January 1st, 2017 4am'
+                RebootMode       = 'MaintenanceWindowAutomaticReboot'
             }
         }
     }
@@ -32,7 +33,7 @@ I'm still working through the upgrade to making this a high quality resource mod
         If (-not (Get-Module PSWindowsUpdate)) {Import-Module PSWindowsUpdate}
         Import-DscResource -ModuleName PSDesiredStateConfiguration, xWebAdministration
         Import-DscResource -ModuleName @{ModuleName="AutoPatchDsc"; RequiredVersion="1.4.2"}
-    
+
         Node 'SqlServer01'{ 
             AutoPatchInstall InstallOSPatches {
                 Name                          = 'InstallOSPatches'
@@ -52,6 +53,7 @@ I'm still working through the upgrade to making this a high quality resource mod
                 Name             = 'LocalReboot'
                 PatchWindowStart = 'January 1st, 2017 2am'
                 PatchWindowEnd   = 'January 1st, 2017 3am'
+                RebootMode       = 'PreFlightWindowAutomaticReboot'
             }
         }
 
@@ -82,6 +84,7 @@ I'm still working through the upgrade to making this a high quality resource mod
                 PatchWindowStart = 'January 1st, 2017 3am'
                 PatchWindowEnd   = 'January 1st, 2017 4am'
                 DependsOn        = '[WaitForAll]SqlServer01LocalReboot'
+                RebootMode       = 'MaintenanceWindowAutomaticReboot'
             }
         }
     } 
