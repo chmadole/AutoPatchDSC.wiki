@@ -16,7 +16,7 @@ I'm still working through the upgrade to making this a high quality resource mod
             AutoPatchServices LocalServices {
                 Name                               = 'LocalServices'
                 ServicesRequiredToContinuePatching = 'MsSQL' #AutoPatchServices will start these services if needed, and returns true if they are running
-                ServicesToAttemptStarting          = (Get-WmiObject Win32_Service | Where-Object { $_.StartMode -eq 'Auto'}).Name #AutoPatchServices will start these services if needed, and returns true regardless if they are running or not
+                ServicesToAttemptStarting          = (Get-WmiObject Win32_Service -ComputerName $Node.Nodename | Where-Object { $_.StartMode -eq 'Auto'}).Name #AutoPatchServices will start these services if needed, and returns true regardless if they are running or not
             }
         
             #Reboot server on completion of patch installation
