@@ -1,6 +1,6 @@
 I'm still working through the upgrade to making this a high quality resource module, but I wanted to get some examples up in the Wiki just to get people started.  More to follow, please feel free to give helpful feedback/suggestions.
 
-Configuration PatchOneServer {
+    Configuration PatchOneServer {
         If (-not (Get-Module PSWindowsUpdate)) {Import-Module PSWindowsUpdate}
         Import-DscResource -ModuleName PSDesiredStateConfiguration, xWebAdministration
         Import-DscResource -ModuleName @{ModuleName="AutoPatchDsc"; RequiredVersion="1.4.2"}
@@ -50,10 +50,11 @@ Configuration PatchOneServer {
         
             #Reboot server on completion of patch installation
             AutoPatchReboot LocalReboot {
-                Name             = 'LocalReboot'
-                PatchWindowStart = 'January 1st, 2017 2am'
-                PatchWindowEnd   = 'January 1st, 2017 3am'
-                RebootMode       = 'PreFlightWindowAutomaticReboot'
+                Name                 = 'LocalReboot'
+                PreflightWindowStart = 'January 1st, 2017 1am' 
+                PatchWindowStart     = 'January 1st, 2017 2am'
+                PatchWindowEnd       = 'January 1st, 2017 3am'
+                RebootMode           = 'PreFlightWindowAutomaticReboot' #Server will reboot between 1 - 2 am
             }
         }
 
