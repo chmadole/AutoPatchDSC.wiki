@@ -15,10 +15,8 @@ I'm still working through the upgrade to making this a high quality resource mod
 
             AutoPatchServices LocalServices {
                 Name                               = 'LocalServices'
-                ServicesRequiredToContinuePatching = 'MsSQL'
-                                                     #Resource will start these services if needed, and returns true if they are running
-                ServicesToAttemptStarting          = (Get-WmiObject Win32_Service | Where-Object { $_.StartMode -eq 'Auto'}).Name
-                                                     #Resource will start these services if needed, and returns true regardless if they are running or not
+                ServicesRequiredToContinuePatching = 'MsSQL' #AutoPatchServices will start these services if needed, and returns true if they are running
+                ServicesToAttemptStarting          = (Get-WmiObject Win32_Service | Where-Object { $_.StartMode -eq 'Auto'}).Name #AutoPatchServices will start these services if needed, and returns true regardless if they are running or not
             }
         
             #Reboot server on completion of patch installation
@@ -40,16 +38,13 @@ I'm still working through the upgrade to making this a high quality resource mod
                 Name                          = 'InstallOSPatches'
                 PatchWindowStart              = 'January 1st, 2017 2am'
                 PatchWindowEnd                = 'January 1st, 2017 3am'
-                InstallPatchesDuringPreflight = $True
-                                                #Allows patches to begin installing before the maintenance window starts in a 'preflight' window
-                PreflightWindowStart          = 'January 1st, 2017 1am'
-                                                #Sets the start time of the 'preflight' window
+                InstallPatchesDuringPreflight = $True #Allows patches to begin installing before the maintenance window starts in a 'preflight' window
+                PreflightWindowStart          = 'January 1st, 2017 1am' #Sets the start time of the 'preflight' window
             }
 
             AutoPatchServices LocalServices {
                 Name                               = 'LocalServices'
-                ServicesRequiredToContinuePatching = 'MsSQL'
-                                                     #Resource will start these services if needed, and returns true if they are running
+                ServicesRequiredToContinuePatching = 'MsSQL' #Resource will start these services if needed, and returns true if they are running
             }
         
             #Reboot server on completion of patch installation
@@ -90,4 +85,3 @@ I'm still working through the upgrade to making this a high quality resource mod
             }
         }
     } 
-
